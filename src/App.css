@@ -1,0 +1,203 @@
+/* === Week View === */
+
+.week-view {
+  padding: 16px;
+  max-width: 100%;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.week-view--loading,
+.week-view--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--text);
+}
+
+/* === Week Header === */
+
+.week-header {
+  margin-bottom: 16px;
+}
+
+.week-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.week-header__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.week-header__title {
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.week-header__dates {
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* === Week Navigation === */
+
+.week-navigation {
+  display: flex;
+  gap: 4px;
+}
+
+.week-navigation__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.week-navigation__btn:hover:not(:disabled) {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.week-navigation__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* === Weekly Summary === */
+
+.weekly-summary {
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.weekly-summary__count {
+  background: var(--accent-bg);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* === Week Grid === */
+
+.week-view__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  min-height: 300px;
+}
+
+@media (max-width: 768px) {
+  .week-view__grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    min-height: auto;
+  }
+}
+
+/* === Day Column === */
+
+.week-view__day {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 120px;
+}
+
+.week-view__day--today {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 1px var(--accent-border);
+}
+
+.week-view__day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background: var(--code-bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.week-view__day--today .week-view__day-header {
+  background: var(--accent-bg);
+}
+
+.week-view__day-name {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.week-view__day-date {
+  color: var(--text);
+}
+
+.week-view__day-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  flex: 1;
+}
+
+/* === Session Cards (placeholder until WorkoutCard in 6.3) === */
+
+.week-view__session {
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.3;
+  border-left: 3px solid var(--accent);
+}
+
+.week-view__session--easy_run,
+.week-view__session--long_run,
+.week-view__session--recovery_run {
+  border-left-color: #22c55e;
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.week-view__session--interval,
+.week-view__session--tempo,
+.week-view__session--threshold {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.week-view__session--swim {
+  border-left-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.week-view__session--strength {
+  border-left-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.week-view__session--completed {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.week-view__session-title {
+  color: var(--text-h);
+  word-break: break-word;
+}

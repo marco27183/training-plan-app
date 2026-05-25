@@ -1,0 +1,2310 @@
+/* === Layout Root === */
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* === Progress Bar === */
+
+.progress-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.progress-bar__label {
+  font-size: 0.75rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.progress-bar__track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* === Progress Summary === */
+
+.progress-summary {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progress-summary__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.progress-summary__block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-summary__block-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.progress-summary__week {
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.progress-summary__completion {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.progress-summary__percentage {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.progress-summary__percentage-label {
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.progress-summary__race {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.progress-summary__days {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.progress-summary__race-label {
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.progress-summary__adherence {
+  background: #ecfdf5;
+  color: #065f46;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* === Dashboard Session Card === */
+
+.dashboard-session-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-left: 4px solid;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 44px;
+  transition: opacity 0.2s ease;
+}
+
+.dashboard-session-card--completed {
+  opacity: 0.6;
+}
+
+.dashboard-session-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-session-card__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dashboard-session-card__icon {
+  font-size: 1rem;
+}
+
+.dashboard-session-card__type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.dashboard-session-card__title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.dashboard-session-card__title--completed {
+  text-decoration: line-through;
+  color: var(--text);
+}
+
+/* Dark mode: override inline light backgrounds on session cards */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dashboard-session-card {
+    background-color: var(--code-bg) !important;
+  }
+}
+
+:root[data-theme="dark"] .dashboard-session-card {
+  background-color: var(--code-bg) !important;
+}
+
+.dashboard-session-card__duration {
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.dashboard-session-card__pace {
+  font-size: 0.75rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.dashboard-session-card__completion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  color: var(--text);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dashboard-session-card__completion:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-session-card__completion--completed {
+  color: #16a34a;
+}
+
+/* === Layout Header === */
+
+.layout__header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+/* === Calendar Export Button === */
+
+.calendar-export-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  margin-left: 12px;
+}
+
+.calendar-export-button:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.calendar-export-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* === View Toggle === */
+
+.view-toggle {
+  display: flex;
+  background-color: var(--code-bg);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.view-toggle__option {
+  padding: 6px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 36px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.view-toggle__option--active {
+  background-color: var(--bg);
+  color: var(--text-h);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* === Bottom Navigation Bar === */
+
+.layout__content {
+  padding-bottom: 72px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 64px;
+  background-color: var(--bg);
+  border-top: 1px solid var(--border);
+  z-index: 100;
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.bottom-nav__item--active {
+  color: var(--accent);
+}
+
+.bottom-nav__icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.bottom-nav__label {
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* === Theme Toggle === */
+
+.theme-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 8px;
+  color: var(--text);
+  transition: background-color 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-bg);
+}
+
+.theme-toggle__icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* === Dashboard Layout === */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+  max-width: 428px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dashboard--loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  gap: 12px;
+}
+
+.dashboard__spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dashboard__loading-text {
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.dashboard--empty,
+.dashboard--outside-range {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  padding: 24px;
+  text-align: center;
+}
+
+.dashboard__empty-text,
+.dashboard__outside-text {
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* === Today Section === */
+
+.today-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-header {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.rest-day-message {
+  font-size: 0.9rem;
+  color: var(--text);
+  padding: 16px;
+  background: var(--code-bg);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.today-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* === Upcoming Section === */
+
+.upcoming-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.upcoming-section__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.upcoming-section__day {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upcoming-section__date-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.upcoming-section__rest-day {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--code-bg);
+  border-radius: 8px;
+  border: 1px dashed var(--border);
+}
+
+.upcoming-section__rest-icon {
+  font-size: 1rem;
+}
+
+.upcoming-section__rest-text {
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.upcoming-section__sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* === Responsive Constraints === */
+
+/* Prevent horizontal scrolling at any viewport width */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Compact spacing on smaller viewports to keep today + progress visible without scrolling */
+@media (max-height: 667px) {
+  .dashboard {
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .progress-summary {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .section-header,
+  .upcoming-section__title,
+  .progress-summary__title {
+    font-size: 1rem;
+  }
+}
+
+/* Ensure content fits within 375px minimum viewport width */
+@media (max-width: 375px) {
+  .dashboard {
+    padding: 12px;
+  }
+
+  .dashboard-session-card {
+    padding: 10px 12px;
+  }
+
+  .progress-summary {
+    padding: 12px;
+  }
+}
+
+/* === Phase Progress === */
+
+.phase-progress {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phase-progress__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.phase-progress__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phase-progress__phase {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  transition: opacity 0.2s;
+}
+
+.phase-progress__phase--upcoming {
+  opacity: 0.5;
+}
+
+.phase-progress__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.phase-progress__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.phase-progress__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-h);
+  flex: 1;
+}
+
+.phase-progress__badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.phase-progress__badge--done {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.phase-progress__bar-container {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.phase-progress__bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.phase-progress__stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+/* === Goal Likelihood === */
+
+.goal-likelihood {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.goal-likelihood__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.goal-likelihood__gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.goal-likelihood__circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.goal-likelihood__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.goal-likelihood__percentage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: baseline;
+}
+
+.goal-likelihood__number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.goal-likelihood__percent {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.goal-likelihood__confidence {
+  font-size: 0.8rem;
+  color: var(--text);
+  text-align: center;
+  margin: 0;
+}
+
+.goal-likelihood__factors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goal-likelihood__factor {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.goal-likelihood__factor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.goal-likelihood__factor-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.goal-likelihood__factor-score {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.goal-likelihood__factor-bar-bg {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.goal-likelihood__factor-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.goal-likelihood__factor-desc {
+  font-size: 0.7rem;
+  color: var(--text);
+  margin: 0;
+}
+
+/* === CSV Import === */
+
+.csv-import,
+.garmin-import {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.csv-import__category {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.csv-import__category-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.csv-import__category-select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--text-h);
+  background: var(--bg);
+  min-height: 32px;
+}
+
+.csv-import__input,
+.garmin-import__input {
+  display: none;
+}
+
+.csv-import__button,
+.garmin-import__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--code-bg);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-h);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  min-height: 44px;
+}
+
+.csv-import__button:hover,
+.garmin-import__button:hover {
+  background: var(--border);
+  border-color: var(--text);
+}
+
+.csv-import__icon,
+.garmin-import__icon {
+  font-size: 1.2rem;
+}
+
+.csv-import__error,
+.garmin-import__error {
+  font-size: 0.8rem;
+  color: #dc2626;
+  margin: 0;
+  padding: 4px 0;
+}
+
+.csv-import__success,
+.garmin-import__success {
+  font-size: 0.8rem;
+  color: #16a34a;
+  margin: 0;
+  padding: 4px 0;
+}
+
+/* === Import Section === */
+
+.dashboard__imports {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.dashboard__imports-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.dashboard__import-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* === Activity Entry Modal === */
+
+.activity-entry {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.activity-entry__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.activity-entry__modal {
+  position: relative;
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  max-width: 428px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.activity-entry__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.activity-entry__header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.activity-entry__close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--code-bg);
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.activity-entry__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.activity-entry__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activity-entry__row--split {
+  flex-direction: row;
+  gap: 12px;
+}
+
+.activity-entry__row--split .activity-entry__label {
+  flex: 1;
+}
+
+.activity-entry__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-h);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activity-entry__input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-h);
+  background: var(--bg);
+  width: 100%;
+  min-height: 40px;
+}
+
+.activity-entry__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+.activity-entry__select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.activity-entry__input--time {
+  width: 72px;
+  text-align: center;
+}
+
+.activity-entry__time-inputs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.activity-entry__time-inputs span {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.activity-entry__slider {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.activity-entry__effort-value {
+  font-size: 0.8rem;
+  color: var(--text);
+  text-align: center;
+}
+
+.activity-entry__textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-h);
+  background: var(--bg);
+  resize: vertical;
+  font-family: inherit;
+  width: 100%;
+}
+
+.activity-entry__textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+.activity-entry__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.activity-entry__btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.activity-entry__btn--cancel {
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+.activity-entry__btn--save {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.activity-entry__btn--save:hover {
+  opacity: 0.9;
+}
+
+/* === Week Header Phase === */
+
+.week-header__phase {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid;
+  margin-bottom: 8px;
+}
+
+.week-header__phase-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.week-header__phase-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+/* === Workout Card Activity Badge === */
+
+.workout-card--has-activity {
+  position: relative;
+}
+
+.workout-card__activity-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 4px;
+  display: inline-block;
+}
+
+.workout-card__log-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 2px 4px;
+  border-radius: 4px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  min-width: 28px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workout-card__log-btn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* === Plan Switcher === */
+
+.plan-switcher {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plan-switcher__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.plan-switcher__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plan-switcher__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  transition: background-color 0.2s;
+}
+
+.plan-switcher__item--active {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.plan-switcher__item--hidden {
+  opacity: 0.5;
+}
+
+.plan-switcher__visibility {
+  grid-column: 1;
+  grid-row: 1;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.plan-switcher__visibility:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.plan-switcher__info {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 4px;
+  border-radius: 6px;
+  min-height: 36px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.plan-switcher__info:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.plan-switcher__actions {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+@media (max-width: 428px) {
+  .plan-switcher__item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .plan-switcher__actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-end;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+    margin-top: 2px;
+  }
+}
+
+.plan-switcher__icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.plan-switcher__details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.plan-switcher__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-h);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.plan-switcher__category {
+  font-size: 0.7rem;
+  color: var(--text);
+}
+
+.plan-switcher__active-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+.plan-switcher__delete {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+.plan-switcher__delete:hover {
+  opacity: 1;
+  background: #fef2f2;
+}
+
+/* === Add Session Button (Week View) === */
+
+.week-view__add-btn {
+  position: fixed;
+  bottom: 80px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 300;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.week-view__add-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* === Skip Week Button === */
+
+.week-view__skip-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.week-view__skip-btn:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+/* === Weekly Notes Button & Modal === */
+
+.week-view__notes-btn {
+  position: fixed;
+  bottom: 80px;
+  left: 16px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 50;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.week-view__notes-btn:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.week-view__notes-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.week-view__notes-modal {
+  position: relative;
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.week-view__notes-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--code-bg);
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: background 0.15s;
+}
+
+.week-view__notes-close:hover {
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+
+/* === Add Session Type Grid === */
+
+.add-session__type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.add-session__type-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 0.7rem;
+  color: var(--text-h);
+  transition: border-color 0.2s, background-color 0.2s;
+  min-height: 44px;
+}
+
+.add-session__type-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.add-session__type-btn--selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  font-weight: 600;
+}
+
+/* === Delete Activity Button === */
+
+.workout-card__delete-activity {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.7rem;
+  color: var(--text);
+  padding: 2px 4px;
+  margin-left: 6px;
+  line-height: 1;
+  border-radius: 4px;
+  min-width: 20px;
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workout-card__delete-activity:hover {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+/* === Dashboard Session Card Activity Row === */
+
+.dashboard-session-card__activity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 3px 6px;
+  background: #ecfdf5;
+  border-radius: 4px;
+}
+
+.dashboard-session-card__activity-data {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #059669;
+  flex: 1;
+}
+
+.dashboard-session-card__delete-activity {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 2px 4px;
+  border-radius: 4px;
+  opacity: 0.6;
+  min-width: 24px;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-session-card__delete-activity:hover {
+  opacity: 1;
+  background: #fef2f2;
+}
+
+/* === Delete Session Buttons === */
+
+.workout-card__delete-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 2px 4px;
+  border-radius: 4px;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+  min-width: 28px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workout-card__delete-btn:hover {
+  opacity: 1;
+  background: #fef2f2;
+}
+
+.dashboard-session-card__delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  opacity: 0.4;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.dashboard-session-card__delete:hover {
+  opacity: 1;
+  background-color: #fef2f2;
+}
+
+/* === Volume Chart === */
+
+.volume-chart {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.volume-chart__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.volume-chart__empty {
+  font-size: 0.875rem;
+  color: var(--text);
+  text-align: center;
+  padding: 16px 0;
+  margin: 0;
+}
+
+.volume-chart__current {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.volume-chart__current-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.volume-chart__current-label {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.volume-chart__legend {
+  display: flex;
+  gap: 16px;
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.volume-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.volume-chart__legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.volume-chart__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 120px;
+  padding-top: 8px;
+}
+
+.volume-chart__week {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+
+.volume-chart__bar-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.volume-chart__bar {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+  transition: height 0.3s ease;
+}
+
+.volume-chart__bar--planned {
+  background-color: var(--border);
+}
+
+.volume-chart__bar--actual {
+  background-color: #10b981;
+}
+
+.volume-chart__week-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.volume-chart__warning {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin: 0;
+}
+
+.volume-chart__warning--over_training {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.volume-chart__warning--under_training {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+
+/* === Missed Session Advisor === */
+
+.missed-advisor {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.missed-advisor__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.missed-advisor__description {
+  font-size: 0.8rem;
+  color: var(--text);
+  margin: 0;
+}
+
+.missed-advisor__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.missed-advisor__session {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.missed-advisor__session-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.missed-advisor__session-date {
+  font-weight: 400;
+  color: var(--text);
+}
+
+.missed-advisor__no-suggestions {
+  font-size: 0.8rem;
+  color: var(--text);
+  margin: 0;
+}
+
+.missed-advisor__suggestions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.missed-advisor__card {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.missed-advisor__card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.missed-advisor__card-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.missed-advisor__conflict-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #ffffff;
+}
+
+.missed-advisor__card-reason {
+  font-size: 0.8rem;
+  color: var(--text);
+  margin: 0;
+}
+
+.missed-advisor__card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.missed-advisor__btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  min-height: 36px;
+}
+
+.missed-advisor__btn--accept {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.missed-advisor__btn--accept:hover {
+  background: #15803d;
+}
+
+.missed-advisor__btn--decline {
+  background: var(--code-bg);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+}
+
+.missed-advisor__btn--decline:hover {
+  background: var(--border);
+}
+
+/* === Activity Entry Toggle Label === */
+
+.activity-entry__label--toggle {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.activity-entry__toggle {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* === Per-Rep Interval Section === */
+
+.activity-entry__reps-section {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.activity-entry__reps-header {
+  margin-bottom: 4px;
+}
+
+.activity-entry__rep-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.activity-entry__rep-row:last-of-type {
+  border-bottom: none;
+}
+
+.activity-entry__rep-number {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  min-width: 42px;
+}
+
+.activity-entry__rep-fields {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.activity-entry__rep-unit {
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.activity-entry__input--rep-hr {
+  width: 56px;
+  padding: 8px 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-h);
+  background: var(--bg);
+  text-align: center;
+  min-height: 36px;
+}
+
+.activity-entry__input--rep-hr:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+/* === Recovery Section === */
+
+.activity-entry__recovery-section {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activity-entry__recovery-type {
+  display: flex;
+  gap: 6px;
+}
+
+.activity-entry__recovery-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.activity-entry__recovery-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.activity-entry__recovery-btn--active {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+/* === Unit Toggle === */
+
+.activity-entry__unit-toggle {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.activity-entry__unit-btn {
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.activity-entry__unit-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.activity-entry__unit-btn--active {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.activity-entry__input--rep-dist {
+  width: 70px;
+}
+
+/* === Per-Rep Field Labels === */
+
+.activity-entry__rep-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.activity-entry__rep-field-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* === Image Upload === */
+
+.activity-entry__file-input {
+  font-size: 0.85rem;
+  color: var(--text-h);
+  margin-top: 4px;
+}
+
+.activity-entry__file-input::file-selector-button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text-h);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.activity-entry__file-input::file-selector-button:hover {
+  background: var(--border);
+}
+
+.activity-entry__image-preview {
+  position: relative;
+  margin-top: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 200px;
+}
+
+.activity-entry__image-preview-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.activity-entry__image-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity-entry__image-remove:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* === Workout Card Image Thumbnail === */
+
+.workout-card__image-thumb {
+  margin-top: 6px;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.workout-card__image-thumb-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+/* === Running Detail Full Image === */
+
+.running-detail__image {
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.running-detail__image-full {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+
+/* === Workout Card Feeling Emoji === */
+
+.workout-card__feeling {
+  margin-left: 4px;
+  font-size: 0.8rem;
+}
+
+/* === Running Detail Reps Section === */
+
+.running-detail__reps {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.running-detail__reps-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0 0 8px 0;
+}
+
+.running-detail__rep-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 0.8rem;
+}
+
+.running-detail__rep-label {
+  font-weight: 600;
+  color: var(--text);
+  min-width: 48px;
+}
+
+.running-detail__rep-pace {
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+.running-detail__rep-hr {
+  color: var(--text);
+}
+
+.running-detail__recovery {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--text);
+  padding: 6px 10px;
+  background: var(--code-bg);
+  border-radius: 6px;
+}
+
+
+/* === Plan Switcher Update Button === */
+
+.plan-switcher__update {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+.plan-switcher__update:hover {
+  opacity: 1;
+  background: #eff6ff;
+}
+
+
+/* === Plan Switcher Rename === */
+
+.plan-switcher__rename-input {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-h);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: var(--bg);
+  width: 100%;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+.plan-switcher__rename-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 4px;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+.plan-switcher__rename-btn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+
+/* === Plan Switcher Goal Editor === */
+
+.plan-switcher__goal-editor {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 10px 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.plan-switcher__goal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plan-switcher__goal-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plan-switcher__goal-pace-inputs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.plan-switcher__goal-pace-inputs span {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.plan-switcher__goal-input {
+  width: 52px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  text-align: center;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.plan-switcher__goal-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.plan-switcher__goal-text-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.plan-switcher__goal-text-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.plan-switcher__goal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.plan-switcher__goal-btn {
+  flex: 1;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  min-height: 32px;
+}
+
+.plan-switcher__goal-btn--cancel {
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+.plan-switcher__goal-btn--save {
+  background: var(--accent);
+  color: #fff;
+}
