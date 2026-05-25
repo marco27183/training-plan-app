@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+# Training Plan App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A progressive web app for planning, tracking, and analyzing half marathon training. Built for a sub-1:20 half marathon goal with periodized training blocks, smart scheduling, and Garmin integration.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Plan generation** — Automatically generates an 18-week periodized plan (base → build → peak → taper) with progressive overload for intervals, tempo/threshold runs, long runs, and easy runs
+- **Multi-plan support** — Manage multiple training plans with visibility toggles
+- **Dashboard** — Today's sessions, upcoming schedule, training load indicator, weekly volume chart, goal likelihood estimation, and phase progress
+- **Week and month views** — Calendar-based plan visualization with drag-and-drop session reordering
+- **Session detail** — Per-session view with pace targets, interval structure, notes, and completion tracking
+- **Statistics** — Charts for weekly mileage, HR trends, weight tracking, and custom metric selection
+- **Garmin import** — Import activity data from Garmin Connect CSV exports
+- **CSV import** — Load a structured training plan from CSV
+- **Calendar export** — Export sessions to .ics for calendar integration
+- **FIT export** — Export workout files compatible with Garmin devices
+- **Health monitoring** — Track health inputs and detect injury risk
+- **Injury mode** — Pause and adjust the plan when injured
+- **Missed session advisor** — Suggests rescheduling options for skipped workouts
+- **Undo support** — Revert recent changes
+- **Offline-first** — PWA with IndexedDB storage and service worker caching
+- **Dark/light theme** — Toggleable with system preference detection
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + TypeScript
+- Vite (build tooling)
+- React Router (navigation)
+- Recharts (charts)
+- @dnd-kit (drag and drop)
+- IndexedDB via `idb` (offline storage)
+- Workbox (service worker / PWA)
+- Vitest + Testing Library + fast-check (testing)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# Install dependencies
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Start dev server
+npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Build for production
+npm run build
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Preview production build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start Vite dev server with HMR |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+| `npm run test` | Run tests (single run) |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:coverage` | Run tests with coverage report |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project Structure
+
 ```
+src/
+├── components/     # React components (views, cards, panels, charts)
+├── context/        # PlanContext (global state management via useReducer)
+├── hooks/          # Custom hooks (online status detection)
+├── services/       # Business logic (plan generation, storage, stats, exports)
+├── assets/         # Static assets
+└── main.tsx        # App entry point
+```
+
+## License
+
+Private project — not licensed for redistribution.
