@@ -20,7 +20,7 @@ function PlanView() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/training-plan-app">
       <PlanProvider>
         <Routes>
           <Route element={<Layout />}>

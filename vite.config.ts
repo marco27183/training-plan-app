@@ -4,6 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/training-plan-app/',
   plugins: [
     react(),
     VitePWA({
@@ -13,7 +14,7 @@ export default defineConfig({
         name: 'Training Plan',
         short_name: 'Training Plan',
         description: 'A periodized training planner for race preparation',
-        start_url: '/',
+        start_url: '/training-plan-app/',
         display: 'standalone',
         theme_color: '#1a73e8',
         background_color: '#ffffff',
