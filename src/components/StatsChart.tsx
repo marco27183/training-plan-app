@@ -1,8 +1,7 @@
-import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import { useRef, useMemo } from 'react';
 import {
   ComposedChart,
   Line,
-  Scatter,
   XAxis,
   YAxis,
   Tooltip,
@@ -12,7 +11,6 @@ import {
   Brush,
   Legend,
 } from 'recharts';
-import type { ChartDataPoint } from '../services/statsDataTransformer';
 import type { MetricKey } from '../services/statsCalculator';
 import type { HrZone } from '../services/hrZones';
 import { formatMetricValue, linearRegression } from '../services/statsCalculator';

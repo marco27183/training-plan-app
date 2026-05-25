@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { usePlan } from '../context/PlanContext';
 import { parseTrainingPlanCsv } from '../services/csvParser';
-import type { PlanCategory, Session } from '../types/index';
+import type { PlanCategory, Session, ActivityData } from '../types/index';
 
 const CATEGORY_OPTIONS: { value: PlanCategory; label: string }[] = [
   { value: 'running', label: 'Running' },
