@@ -50,21 +50,28 @@ export function GarminImport() {
         // Save each activity that passed the overwrite guard and mark sessions as completed
         for (const activity of activitiesToSave) {
           // If this activity has an unmatched session ID, create a session in the active plan
+          // ONLY if no session already exists on that date
           if (activity.sessionId.startsWith('garmin-unmatched-') && state.plan) {
-            const newSession = {
-              id: activity.sessionId,
-              type: 'easy_run' as const,
-              title: activity.notes || `Run - ${activity.recordedDate}`,
-              description: 'Imported from Garmin (no matching planned session)',
-              durationMinutes: Math.round(activity.actualDurationMinutes),
-              estimatedDistanceKm: activity.actualDistanceKm,
-              isCompleted: true,
-              originalDate: activity.recordedDate,
-              scheduledDate: activity.recordedDate,
-              weekNumber: 0,
-              trainingBlock: 'base' as const,
-            };
-            dispatch({ type: 'ADD_SESSION', session: newSession, planId: state.plan.id });
+            // Check if a session already exists on that date in the active plan
+            const dateHasSession = sessions.some(
+              (s) => s.scheduledDate === activity.recordedDate
+            );
+            if (!dateHasSession) {
+              const newSession = {
+                id: activity.sessionId,
+                type: 'easy_run' as const,
+                title: activity.notes || `Run - ${activity.recordedDate}`,
+                description: 'Imported from Garmin (no matching planned session)',
+                durationMinutes: Math.round(activity.actualDurationMinutes),
+                estimatedDistanceKm: activity.actualDistanceKm,
+                isCompleted: true,
+                originalDate: activity.recordedDate,
+                scheduledDate: activity.recordedDate,
+                weekNumber: 0,
+                trainingBlock: 'base' as const,
+              };
+              dispatch({ type: 'ADD_SESSION', session: newSession, planId: state.plan.id });
+            }
           }
 
           dispatch({ type: 'SAVE_ACTIVITY', activity });
@@ -76,7 +83,10 @@ export function GarminImport() {
           }
 
           // Create a default survey if one doesn't already exist for this session
-          const existingSurvey = (state.surveys || []).find((s) => s.sessionId === activity.sessionId);
+          // Also check by date to handle plan re-imports that change session IDs
+          const existingSurvey = (state.surveys || []).find(
+            (s) => s.sessionId === activity.sessionId || s.recordedDate === activity.recordedDate
+          );
           if (!existingSurvey) {
             const defaultSurvey: SessionSurvey = {
               id: uuidv4(),
@@ -131,7 +141,9 @@ export function GarminImport() {
         aria-label="Import Garmin activities CSV"
       />
       <label htmlFor="garmin-import-input" className="garmin-import__button">
-        <span className="garmin-import__icon">⌚</span>
+        <span className="garmin-import__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
         Import Garmin Data
       </label>
       {error && (

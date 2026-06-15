@@ -47,7 +47,7 @@ export function ProgressSummary({
 
       {isFullAdherence && (
         <div className="progress-summary__adherence">
-          🎯 On track!
+          On track
         </div>
       )}
     </section>

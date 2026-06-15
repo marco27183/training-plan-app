@@ -29,26 +29,26 @@
   height: 44px;
   border: none;
   background: none;
-  font-size: 1.5rem;
-  color: #374151;
+  font-size: 1.25rem;
+  color: var(--accent);
   cursor: pointer;
   border-radius: 50%;
   transition: background-color 0.15s ease;
 }
 
 .month-navigation__btn:hover:not(:disabled) {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: var(--accent-bg);
 }
 
 .month-navigation__btn:disabled {
-  color: #d1d5db;
+  color: var(--border);
   cursor: not-allowed;
 }
 
 .month-navigation__label {
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--text-h);
 }
 
 /* === Calendar Grid === */
@@ -65,10 +65,10 @@
   align-items: center;
   justify-content: center;
   padding: 8px 0;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
-  color: #6b7280;
+  color: var(--text);
   letter-spacing: 0.3px;
 }
 
@@ -83,37 +83,33 @@
   min-height: 44px;
   padding: 4px 2px;
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: 10px;
   background: none;
   cursor: pointer;
   font-family: inherit;
-  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  transition: all 0.15s ease;
   gap: 3px;
 }
 
 .day-cell:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 
-/* Current month days - full opacity */
 .day-cell--current-month {
   opacity: 1;
 }
 
-/* Adjacent month days - reduced opacity */
 .day-cell--adjacent-month {
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
-/* Today highlight */
 .day-cell--today {
-  background-color: #eff6ff;
-  border-color: #2563eb;
+  background-color: var(--accent-bg);
 }
 
 .day-cell--today .day-cell__number {
-  background-color: #2563eb;
+  background-color: var(--accent);
   color: #ffffff;
   border-radius: 50%;
   width: 24px;
@@ -123,32 +119,27 @@
   justify-content: center;
 }
 
-/* Within plan - active appearance */
 .day-cell--within-plan {
-  background-color: #ffffff;
+  background-color: transparent;
 }
 
-/* Outside plan - muted/disabled */
 .day-cell--outside-plan {
-  background-color: #f9fafb;
+  background-color: transparent;
   cursor: default;
 }
 
 .day-cell--outside-plan .day-cell__number {
-  color: #d1d5db;
+  color: var(--border);
 }
 
-/* Selected state */
 .day-cell--selected {
-  border-color: #2563eb;
-  background-color: #eff6ff;
+  border-color: var(--accent);
+  background-color: var(--accent-bg);
 }
 
-/* Drag-over highlight */
 .day-cell--drop-over {
-  background-color: #e0f2fe;
-  border-color: #38bdf8;
-  box-shadow: inset 0 0 0 1px #38bdf8;
+  background-color: var(--accent-bg);
+  border-color: var(--accent-border);
 }
 
 /* === Day Cell Internals === */
@@ -156,7 +147,7 @@
 .day-cell__number {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--text-h);
   line-height: 1;
 }
 
@@ -170,9 +161,9 @@
 }
 
 .day-cell__overflow {
-  font-size: 0.6rem;
+  font-size: 0.55rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--text);
   line-height: 1;
 }
 
@@ -180,8 +171,8 @@
 
 .session-indicator {
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
   cursor: grab;
@@ -204,7 +195,7 @@
 }
 
 .day-detail-panel-overlay--open {
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgba(0, 0, 0, 0.3);
   pointer-events: auto;
 }
 
@@ -216,9 +207,9 @@
   left: 0;
   right: 0;
   max-height: 70vh;
-  background-color: #ffffff;
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  background-color: var(--bg);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.1);
   transform: translateY(100%);
   transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
   z-index: 201;
@@ -234,7 +225,7 @@
 .day-detail-panel__handle {
   width: 36px;
   height: 4px;
-  background-color: #d1d5db;
+  background-color: var(--border);
   border-radius: 2px;
   margin: 8px auto 4px;
   flex-shrink: 0;
@@ -245,14 +236,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 16px 12px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 
 .day-detail-panel__date {
   font-size: 1rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--text-h);
   margin: 0;
 }
 
@@ -264,15 +255,15 @@
   height: 44px;
   border: none;
   background: none;
-  font-size: 1.5rem;
-  color: #6b7280;
+  font-size: 1.25rem;
+  color: var(--text);
   cursor: pointer;
   border-radius: 50%;
   transition: background-color 0.15s ease;
 }
 
 .day-detail-panel__close:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: var(--code-bg);
 }
 
 .day-detail-panel__content {
@@ -284,8 +275,8 @@
 
 .day-detail-panel__empty {
   text-align: center;
-  color: #6b7280;
-  font-size: 0.9rem;
+  color: var(--text);
+  font-size: 0.85rem;
   padding: 24px 0;
   margin: 0;
 }
@@ -296,42 +287,7 @@
   gap: 8px;
 }
 
-/* === View Toggle (Segmented Control) === */
-
-.view-toggle {
-  display: inline-flex;
-  background-color: #f3f4f6;
-  border-radius: 8px;
-  padding: 3px;
-  gap: 2px;
-}
-
-.view-toggle__option {
-  padding: 8px 16px;
-  border: none;
-  background: none;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #6b7280;
-  cursor: pointer;
-  border-radius: 6px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-  min-width: 44px;
-  min-height: 36px;
-}
-
-.view-toggle__option:hover:not(.view-toggle__option--active) {
-  color: #374151;
-}
-
-.view-toggle__option--active {
-  background-color: #ffffff;
-  color: #111827;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  font-weight: 600;
-}
-
-/* === Responsive Design for 375-428px === */
+/* === Responsive Design === */
 
 @media (max-width: 428px) {
   .month-view {
@@ -354,12 +310,12 @@
   }
 
   .session-indicator {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
   }
 
   .day-cell__overflow {
-    font-size: 0.55rem;
+    font-size: 0.5rem;
   }
 
   .month-navigation__label {
@@ -372,7 +328,7 @@
 
   .view-toggle__option {
     padding: 6px 12px;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -387,7 +343,7 @@
 
   .day-cell {
     padding: 2px 1px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 
   .day-cell__indicators {
@@ -395,8 +351,8 @@
   }
 
   .session-indicator {
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
   }
 }
 
@@ -410,7 +366,7 @@
 }
 
 .month-view__phase-tag {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 10px;
@@ -422,18 +378,17 @@
 
 .month-view__limited-period-btn {
   padding: 4px 10px;
-  font-size: 0.75rem;
-  border-radius: 4px;
-  border: 1px solid #d1d5db;
-  background-color: #f9fafb;
-  color: #374151;
+  font-size: 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text-h);
   cursor: pointer;
+  transition: all 0.15s;
 }
 
-@media (prefers-color-scheme: dark) {
-  .month-view__limited-period-btn {
-    border-color: var(--border, #2e303a);
-    background-color: var(--code-bg, #1f2028);
-    color: var(--text-h, #f3f4f6);
-  }
+.month-view__limited-period-btn:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
 }

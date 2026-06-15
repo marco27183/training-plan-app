@@ -139,20 +139,52 @@ export function planReducer(state: PlanState, action: PlanAction): PlanState {
         isActive: true,
       };
       const plans = [entry];
+
+      // Compute the current week number based on today's date
+      let currentWeekNumber = 1;
+      const now = new Date();
+      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const matchingWeek = action.plan.weeks.find(
+        (w) => today >= w.startDate && today <= w.endDate
+      );
+      if (matchingWeek) {
+        currentWeekNumber = matchingWeek.weekNumber;
+      }
+
       return {
         ...state,
         plans,
         plan: action.plan,
+        currentWeekNumber,
         isLoading: false,
       };
     }
 
     case 'LOAD_ALL_PLANS': {
       const plans = action.entries;
+      const activePlan = getActivePlan(plans);
+
+      // Compute the current week number based on today's date
+      let currentWeekNumber = 1;
+      if (activePlan) {
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const matchingWeek = activePlan.weeks.find(
+          (w) => today >= w.startDate && today <= w.endDate
+        );
+        if (matchingWeek) {
+          currentWeekNumber = matchingWeek.weekNumber;
+        } else if (today > activePlan.raceDate) {
+          // Past the plan — show last week
+          currentWeekNumber = activePlan.weeks.length;
+        }
+      }
+
       return {
         ...state,
         plans,
-        plan: getActivePlan(plans),
+        plan: activePlan,
+        currentWeekNumber,
         isLoading: false,
       };
     }
@@ -172,11 +204,27 @@ export function planReducer(state: PlanState, action: PlanAction): PlanState {
         newEntry.isActive ? { ...p, isActive: false } : p
       );
 
+      const allPlans = [...plans, newEntry];
+      const activePlan = getActivePlan(allPlans);
+
+      // Navigate to the current week based on today's date
+      let currentWeekNumber = 1;
+      if (activePlan) {
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const matchingWeek = activePlan.weeks.find(
+          (w) => today >= w.startDate && today <= w.endDate
+        );
+        if (matchingWeek) {
+          currentWeekNumber = matchingWeek.weekNumber;
+        }
+      }
+
       return {
         ...state,
-        plans: [...plans, newEntry],
-        plan: getActivePlan([...plans, newEntry]),
-        currentWeekNumber: 1,
+        plans: allPlans,
+        plan: activePlan,
+        currentWeekNumber,
       };
     }
 
@@ -267,11 +315,28 @@ export function planReducer(state: PlanState, action: PlanAction): PlanState {
         ...p,
         isActive: p.plan.id === action.planId,
       }));
+      const activePlan = getActivePlan(plans);
+
+      // Navigate to the current week based on today's date
+      let currentWeekNumber = 1;
+      if (activePlan) {
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const matchingWeek = activePlan.weeks.find(
+          (w) => today >= w.startDate && today <= w.endDate
+        );
+        if (matchingWeek) {
+          currentWeekNumber = matchingWeek.weekNumber;
+        } else if (today > (activePlan.raceDate || '')) {
+          currentWeekNumber = activePlan.weeks.length;
+        }
+      }
+
       return {
         ...state,
         plans,
-        plan: getActivePlan(plans),
-        currentWeekNumber: 1,
+        plan: activePlan,
+        currentWeekNumber,
       };
     }
 
@@ -392,6 +457,12 @@ export function planReducer(state: PlanState, action: PlanAction): PlanState {
     case 'ADD_SESSION': {
       const plans = state.plans.map((entry) => {
         if (entry.plan.id !== action.planId) return entry;
+        // Check if a session with this ID already exists (prevents duplicates on re-import)
+        const sessionExists = entry.plan.weeks.some((week) =>
+          week.sessions.some((s) => s.id === action.session.id)
+        );
+        if (sessionExists) return entry;
+
         // Find the week that contains this session's date, or add to the closest week
         const targetDate = action.session.scheduledDate;
         const updatedWeeks = entry.plan.weeks.map((week) => {
@@ -604,6 +675,15 @@ export function planReducer(state: PlanState, action: PlanAction): PlanState {
     // === Survey and Notes Actions ===
 
     case 'SAVE_SURVEY': {
+      // Update existing survey for the same sessionId, or append new
+      const existingIdx = state.surveys.findIndex(
+        (s) => s.sessionId === action.survey.sessionId
+      );
+      if (existingIdx >= 0) {
+        const updatedSurveys = [...state.surveys];
+        updatedSurveys[existingIdx] = action.survey;
+        return { ...state, surveys: updatedSurveys };
+      }
       return {
         ...state,
         surveys: [...state.surveys, action.survey],

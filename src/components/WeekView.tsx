@@ -191,7 +191,7 @@ export function WeekView() {
         title="Weekly notes"
         type="button"
       >
-        📝 Notes
+        Notes
       </button>
       {showWeeklyNotes && (
         <div className="week-view__notes-overlay" onClick={() => setShowWeeklyNotes(false)}>

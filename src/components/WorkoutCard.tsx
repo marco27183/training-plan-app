@@ -19,16 +19,16 @@ export interface SessionStyle {
 }
 
 export const SESSION_STYLES: Record<SessionType, SessionStyle> = {
-  easy_run: { color: '#2563eb', backgroundColor: '#dbeafe', icon: '🏃', label: 'Easy Run' },
-  long_run: { color: '#16a34a', backgroundColor: '#dcfce7', icon: '🏃‍♂️', label: 'Long Run' },
-  interval: { color: '#7c3aed', backgroundColor: '#ede9fe', icon: '⚡', label: 'Intervals' },
-  tempo: { color: '#0891b2', backgroundColor: '#cffafe', icon: '💨', label: 'Tempo' },
-  threshold: { color: '#0d9488', backgroundColor: '#ccfbf1', icon: '🔥', label: 'Threshold' },
-  recovery_run: { color: '#4f46e5', backgroundColor: '#e0e7ff', icon: '🚶', label: 'Recovery' },
-  swim: { color: '#0e7490', backgroundColor: '#cffafe', icon: '🏊', label: 'Swim' },
-  strength: { color: '#d97706', backgroundColor: '#fef3c7', icon: '🏋️', label: 'Strength' },
-  race: { color: '#dc2626', backgroundColor: '#fef2f2', icon: '🏁', label: 'Race' },
-  rest: { color: '#6b7280', backgroundColor: '#f3f4f6', icon: '😴', label: 'Rest' },
+  easy_run: { color: '#007aff', backgroundColor: 'rgba(0, 122, 255, 0.06)', icon: '', label: 'Easy Run' },
+  long_run: { color: '#34c759', backgroundColor: 'rgba(52, 199, 89, 0.06)', icon: '', label: 'Long Run' },
+  interval: { color: '#af52de', backgroundColor: 'rgba(175, 82, 222, 0.06)', icon: '', label: 'Intervals' },
+  tempo: { color: '#ff9500', backgroundColor: 'rgba(255, 149, 0, 0.06)', icon: '', label: 'Tempo' },
+  threshold: { color: '#ff3b30', backgroundColor: 'rgba(255, 59, 48, 0.06)', icon: '', label: 'Threshold' },
+  recovery_run: { color: '#5ac8fa', backgroundColor: 'rgba(90, 200, 250, 0.06)', icon: '', label: 'Recovery' },
+  swim: { color: '#007aff', backgroundColor: 'rgba(0, 122, 255, 0.06)', icon: '', label: 'Swim' },
+  strength: { color: '#ff9500', backgroundColor: 'rgba(255, 149, 0, 0.06)', icon: '', label: 'Strength' },
+  race: { color: '#ff3b30', backgroundColor: 'rgba(255, 59, 48, 0.06)', icon: '', label: 'Race' },
+  rest: { color: '#8e8e93', backgroundColor: 'rgba(142, 142, 147, 0.06)', icon: '', label: 'Rest' },
 };
 
 export function getSessionStyle(type: SessionType): SessionStyle {
@@ -86,7 +86,7 @@ export function WorkoutCard({ session }: WorkoutCardProps) {
 
   // Get survey feeling for this session
   const survey = (state.surveys || []).find((s) => s.sessionId === session.id);
-  const feelingEmoji = survey ? ['', '😫', '😕', '😐', '🙂', '😄'][survey.feeling] || '' : '';
+  const feelingLabel = survey ? ['', '1', '2', '3', '4', '5'][survey.feeling] || '' : '';
 
   function handleCardClick() {
     // Don't navigate if we just finished a drag
@@ -145,7 +145,6 @@ export function WorkoutCard({ session }: WorkoutCardProps) {
         aria-label={`${style.label}: ${session.title}${session.isCompleted ? ' (completed)' : ''}`}
       >
         <div className="workout-card__header">
-          <span className="workout-card__icon">{style.icon}</span>
           <span className="workout-card__type" style={{ color: style.color }}>
             {style.label}
           </span>
@@ -158,7 +157,7 @@ export function WorkoutCard({ session }: WorkoutCardProps) {
             title="Log activity data"
             type="button"
           >
-            📊
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </button>
           <button
             className="workout-card__delete-btn"
@@ -167,7 +166,7 @@ export function WorkoutCard({ session }: WorkoutCardProps) {
             title="Delete session"
             type="button"
           >
-            🗑️
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
           </button>
           <button
             className={`completion-toggle ${session.isCompleted ? 'completion-toggle--completed' : ''}`}
@@ -175,7 +174,7 @@ export function WorkoutCard({ session }: WorkoutCardProps) {
             aria-label={session.isCompleted ? 'Mark as incomplete' : 'Mark as complete'}
             type="button"
           >
-            {session.isCompleted ? '✓' : '○'}
+            {session.isCompleted ? '✓' : ''}
           </button>
         </div>
         <div className="workout-card__title">{session.title}</div>
@@ -183,7 +182,7 @@ export function WorkoutCard({ session }: WorkoutCardProps) {
         {existingActivity && (
           <div className="workout-card__activity-badge">
             {formatPaceShort(existingActivity.averagePaceSecondsPerKm)}/km
-            {feelingEmoji && <span className="workout-card__feeling" title="How I felt">{feelingEmoji}</span>}
+            {feelingLabel && <span className="workout-card__feeling" title="How I felt">{feelingLabel}/5</span>}
             <button
               className="workout-card__delete-activity"
               onClick={handleDeleteActivity}
@@ -191,7 +190,7 @@ export function WorkoutCard({ session }: WorkoutCardProps) {
               title="Delete recorded activity"
               type="button"
             >
-              🗑️
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
         )}

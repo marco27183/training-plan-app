@@ -1,32 +1,33 @@
 /* === WorkoutCard === */
 
 .workout-card {
-  border-left: 4px solid;
-  border-radius: 8px;
-  padding: 8px 10px;
+  border-left: 3px solid;
+  border-radius: 12px;
+  padding: 10px 12px;
   margin-bottom: 6px;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: opacity 0.2s, transform 0.1s, background-color 0.15s;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
   touch-action: none;
 }
 
 .workout-card:hover {
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-  transform: translateY(-1px);
+  background: var(--code-bg);
 }
 
 .workout-card:active {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
 .workout-card--completed {
-  opacity: 0.6;
+  opacity: 0.5;
 }
 
 .workout-card--dragging {
   opacity: 0.4;
-  box-shadow: none;
   transform: none;
 }
 
@@ -37,7 +38,7 @@
 .workout-card__header {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   margin-bottom: 4px;
   flex-wrap: wrap;
 }
@@ -46,22 +47,17 @@
   flex: 1;
 }
 
-.workout-card__icon {
-  font-size: 14px;
-  line-height: 1;
-}
-
 .workout-card__type {
-  font-size: 11px;
+  font-size: 0.65rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.04em;
 }
 
 .workout-card__title {
-  font-size: 13px;
+  font-size: 0.8rem;
   font-weight: 500;
-  color: #1f2937;
+  color: var(--text-h);
   margin-bottom: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -69,43 +65,36 @@
 }
 
 .workout-card__duration {
-  font-size: 12px;
-  color: #6b7280;
+  font-size: 0.7rem;
+  color: var(--text);
 }
 
 /* === CompletionToggle === */
 
 .completion-toggle {
   background: none;
-  border: 2px solid #d1d5db;
+  border: 1.5px solid var(--border);
   border-radius: 50%;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 12px;
-  color: #9ca3af;
-  transition: all 0.2s;
+  font-size: 10px;
+  color: transparent;
+  transition: all 0.15s;
   padding: 0;
   flex-shrink: 0;
 }
 
 .completion-toggle:hover {
-  border-color: #6b7280;
-  color: #6b7280;
+  border-color: var(--accent);
 }
 
 .completion-toggle--completed {
-  background-color: #10b981;
-  border-color: #10b981;
-  color: white;
-}
-
-.completion-toggle--completed:hover {
-  background-color: #059669;
-  border-color: #059669;
+  background-color: var(--accent);
+  border-color: var(--accent);
   color: white;
 }
 
@@ -116,7 +105,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid #e5e7eb;
+  border-right: 1px solid var(--border);
   padding: 0 4px;
 }
 
@@ -125,7 +114,7 @@
 }
 
 .day-column--today {
-  background-color: #f0f9ff;
+  background-color: var(--accent-bg);
 }
 
 .day-column__header {
@@ -133,24 +122,24 @@
   flex-direction: column;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border);
   margin-bottom: 8px;
 }
 
 .day-column__name {
-  font-size: 11px;
+  font-size: 0.65rem;
   font-weight: 600;
   text-transform: uppercase;
-  color: #6b7280;
-  letter-spacing: 0.5px;
+  color: var(--text);
+  letter-spacing: 0.3px;
 }
 
 .day-column__number {
-  font-size: 18px;
+  font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
-  width: 32px;
-  height: 32px;
+  color: var(--text-h);
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -158,7 +147,7 @@
 }
 
 .day-column__number--today {
-  background-color: #2563eb;
+  background-color: var(--accent);
   color: white;
 }
 
@@ -171,10 +160,9 @@
 /* === Drop Target Highlight === */
 
 .day-column--drop-target {
-  background-color: #e0f2fe;
-  border-color: #38bdf8;
-  box-shadow: inset 0 0 0 2px #38bdf8;
-  border-radius: 4px;
+  background-color: var(--accent-bg);
+  border-color: var(--accent-border);
+  border-radius: 6px;
 }
 
 /* === ExportButton === */
@@ -189,70 +177,58 @@
   background: none;
   border: none;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.1s;
+  transition: opacity 0.15s;
   padding: 0;
   flex-shrink: 0;
+  color: var(--text);
 }
 
 .export-button:hover {
-  opacity: 0.8;
-  transform: scale(1.1);
+  opacity: 0.7;
+  color: var(--accent);
 }
 
-.export-button:active {
-  transform: scale(0.95);
-}
-
-/* Card variant: small and unobtrusive */
 .export-button--card {
-  font-size: 12px;
   width: 20px;
   height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 4px;
-  color: #6b7280;
 }
 
-.export-button--card:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-  color: #374151;
-}
-
-/* Detail variant: larger, more prominent */
 .export-button--detail {
-  font-size: 14px;
   padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid #d1d5db;
-  background: #f9fafb;
-  color: #374151;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 0.8rem;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .export-button--detail:hover {
-  background: #f3f4f6;
-  border-color: #9ca3af;
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
 }
 
-/* Error toast */
 .export-button__toast {
   position: absolute;
   top: 100%;
   right: 0;
   margin-top: 4px;
   padding: 6px 10px;
-  background: #ef4444;
+  background: #ff3b30;
   color: white;
-  font-size: 12px;
-  border-radius: 6px;
+  font-size: 0.7rem;
+  border-radius: 8px;
   white-space: nowrap;
   z-index: 100;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   animation: toast-fade-in 0.2s ease-out;
 }
 
@@ -267,123 +243,59 @@
   }
 }
 
+/* === Delete Buttons === */
+
+.workout-card__delete-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  opacity: 0.4;
+  transition: opacity 0.15s, color 0.15s;
+  min-width: 28px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.workout-card__delete-btn:hover {
+  opacity: 1;
+  color: #ff3b30;
+}
+
+.workout-card__delete-activity {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  margin-left: 4px;
+  line-height: 1;
+  border-radius: 4px;
+  min-width: 20px;
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.workout-card__delete-activity:hover {
+  color: #ff3b30;
+  opacity: 1;
+}
+
 /* === Dark Mode === */
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .workout-card {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-    background-color: var(--code-bg) !important;
-  }
-
-  :root:not([data-theme="light"]) .workout-card:hover {
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-  }
-
-  :root:not([data-theme="light"]) .workout-card__title {
-    color: var(--text-h);
-  }
-
-  :root:not([data-theme="light"]) .workout-card__duration {
-    color: var(--text);
-  }
-
-  /* CompletionToggle */
-  :root:not([data-theme="light"]) .completion-toggle {
-    border-color: var(--border);
-    color: var(--text);
-  }
-
-  :root:not([data-theme="light"]) .completion-toggle:hover {
-    border-color: var(--text);
-    color: var(--text-h);
-  }
-
-  /* DayColumn */
-  :root:not([data-theme="light"]) .day-column {
-    border-right-color: var(--border);
-  }
-
-  :root:not([data-theme="light"]) .day-column--today {
-    background-color: var(--accent-bg);
-  }
-
-  :root:not([data-theme="light"]) .day-column__header {
-    border-bottom-color: var(--border);
-  }
-
-  :root:not([data-theme="light"]) .day-column__name {
-    color: var(--text);
-  }
-
-  :root:not([data-theme="light"]) .day-column__number {
-    color: var(--text-h);
-  }
-
-  :root:not([data-theme="light"]) .day-column--drop-target {
-    background-color: var(--accent-bg);
-    border-color: var(--accent-border);
-    box-shadow: inset 0 0 0 2px var(--accent-border);
-  }
-
-  /* ExportButton */
-  :root:not([data-theme="light"]) .export-button--card {
-    color: var(--text);
-  }
-
-  :root:not([data-theme="light"]) .export-button--card:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: var(--text-h);
-  }
-
-  :root:not([data-theme="light"]) .export-button--detail {
-    border-color: var(--border);
-    background: var(--code-bg);
-    color: var(--text-h);
-  }
-
-  :root:not([data-theme="light"]) .export-button--detail:hover {
-    background: var(--accent-bg);
-    border-color: var(--accent-border);
-  }
-
-  /* Log/Delete buttons */
-  :root:not([data-theme="light"]) .workout-card__log-btn,
-  :root:not([data-theme="light"]) .workout-card__delete-btn {
-    filter: none;
-  }
-
-  :root:not([data-theme="light"]) .workout-card__activity-badge {
-    color: var(--text-h);
+    background-color: var(--glass-bg) !important;
   }
 }
 
-/* Manual dark mode override */
 :root[data-theme="dark"] .workout-card {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-  background-color: var(--code-bg) !important;
-}
-
-:root[data-theme="dark"] .workout-card:hover {
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-}
-
-:root[data-theme="dark"] .workout-card__title {
-  color: var(--text-h);
-}
-
-:root[data-theme="dark"] .workout-card__duration {
-  color: var(--text);
-}
-
-:root[data-theme="dark"] .completion-toggle {
-  border-color: var(--border);
-  color: var(--text);
-}
-
-:root[data-theme="dark"] .export-button--card {
-  color: var(--text);
-}
-
-:root[data-theme="dark"] .workout-card__activity-badge {
-  color: var(--text-h);
+  background-color: var(--glass-bg) !important;
 }

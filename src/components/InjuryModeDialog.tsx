@@ -58,7 +58,7 @@ export function InjuryModeDialog({ open, onClose }: InjuryModeDialogProps) {
           <div className="activity-entry__form">
             <div className="injury-mode__status" role="status" aria-live="polite">
               <p className="injury-mode__paused-indicator">
-                ⚠️ Training is paused
+                ⚠ Training is paused
               </p>
               {injuryMode.pauseDate && (
                 <p>Paused since: <strong>{injuryMode.pauseDate}</strong></p>

@@ -790,7 +790,7 @@ export function ActivityEntry({ session, existingActivity, onClose }: ActivityEn
                       aria-label={`Feeling ${value}`}
                     />
                     <span className="survey-collector__radio-value">
-                      {['', '😫', '😕', '😐', '🙂', '😄'][value]}
+                      {['', '1', '2', '3', '4', '5'][value]}
                     </span>
                   </label>
                 ))}

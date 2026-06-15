@@ -115,7 +115,7 @@ export function LimitedPeriodPicker({ open, onClose }: LimitedPeriodPickerProps)
 
           {raceWeekWarning && (
             <p role="alert" style={{ color: 'var(--color-warning, #d97706)', margin: '0.5rem 0' }}>
-              ⚠️ {raceWeekWarning}
+              ⚠ {raceWeekWarning}
             </p>
           )}
 

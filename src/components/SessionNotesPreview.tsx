@@ -3,7 +3,7 @@
  * on calendar cards, with a notes icon indicator.
  *
  * - Shows nothing when notes are undefined or empty
- * - Displays 📝 icon and first 50 characters of notes
+ * - Displays notes icon and first 50 characters of notes
  * - Appends "..." when notes exceed 50 characters
  * - Calls onShowFull callback on click (for showing full notes in detail panel)
  *
@@ -57,8 +57,8 @@ export function SessionNotesPreview({ notes, onShowFull }: SessionNotesPreviewPr
         width: '100%',
       }}
     >
-      <span className="session-notes-preview__icon" aria-hidden="true">
-        📝
+      <span className="session-notes-preview__icon" aria-hidden="true" style={{ display: 'inline-flex' }}>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
       </span>
       <span className="session-notes-preview__text">
         {truncated}

@@ -73,7 +73,8 @@ export function DetailView() {
     return (
       <div className="detail-view">
         <button className="detail-view__back" onClick={handleBack} type="button">
-          ← Back
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
         </button>
         <p className="detail-view__not-found">Session not found.</p>
       </div>
@@ -86,7 +87,8 @@ export function DetailView() {
   return (
     <div className="detail-view">
       <button className="detail-view__back" onClick={handleBack} type="button">
-        ← Back
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
       </button>
 
       <header className="detail-view__header">

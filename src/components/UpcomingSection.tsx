@@ -18,7 +18,6 @@ export function UpcomingSection({ days }: UpcomingSectionProps) {
 
           {day.isRestDay ? (
             <div className="upcoming-section__rest-day">
-              <span className="upcoming-section__rest-icon">😴</span>
               <span className="upcoming-section__rest-text">Rest day</span>
             </div>
           ) : (

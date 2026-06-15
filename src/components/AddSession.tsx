@@ -9,13 +9,13 @@ interface AddSessionProps {
 }
 
 const SESSION_OPTIONS: { type: SessionType; label: string; icon: string }[] = [
-  { type: 'swim', label: 'Swim', icon: '🏊' },
-  { type: 'strength', label: 'Strength', icon: '🏋️' },
-  { type: 'easy_run', label: 'Easy Run', icon: '🏃' },
-  { type: 'long_run', label: 'Long Run', icon: '🏃‍♂️' },
-  { type: 'interval', label: 'Intervals', icon: '⚡' },
-  { type: 'tempo', label: 'Tempo', icon: '💨' },
-  { type: 'threshold', label: 'Threshold', icon: '🔥' },
+  { type: 'swim', label: 'Swim', icon: '' },
+  { type: 'strength', label: 'Strength', icon: '' },
+  { type: 'easy_run', label: 'Easy Run', icon: '' },
+  { type: 'long_run', label: 'Long Run', icon: '' },
+  { type: 'interval', label: 'Intervals', icon: '' },
+  { type: 'tempo', label: 'Tempo', icon: '' },
+  { type: 'threshold', label: 'Threshold', icon: '' },
 ];
 
 function getToday(): string {

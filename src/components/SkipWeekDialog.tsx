@@ -107,7 +107,7 @@ export function SkipWeekDialog({ open, onClose, weekNumbers }: SkipWeekDialogPro
 
           {warning && (
             <div className="skip-week__warning" role="alert">
-              <span className="skip-week__warning-icon" aria-hidden="true">⚠️</span>
+              <span className="skip-week__warning-icon" aria-hidden="true">⚠</span>
               <span>{warning}</span>
             </div>
           )}

@@ -3,7 +3,7 @@ import type { Session } from '../types/index';
 import { usePlan } from '../context/PlanContext';
 import { formatPace } from '../utils/paceFormat';
 
-const FEELING_EMOJIS = ['', '😫', '😕', '😐', '🙂', '😄'];
+const FEELING_EMOJIS = ['', '1', '2', '3', '4', '5'];
 const FEELING_LABELS = ['', 'Terrible', 'Poor', 'OK', 'Good', 'Great'];
 const INTENSITY_LABELS = ['', 'Very Easy', 'Easy', 'Moderate', 'Hard', 'Maximal'];
 
@@ -64,7 +64,7 @@ export function RunningDetail({ session }: RunningDetailProps) {
               <div className="running-detail__manual-only-info">
                 {activity.manualOnly && (
                   <span className="running-detail__protected-badge" aria-label="Protected from import overwrite">
-                    🛡️ Protected
+                    Protected
                   </span>
                 )}
                 <span className="running-detail__manual-only-label">

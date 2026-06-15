@@ -145,7 +145,7 @@ export function HealthInputPanel() {
             color: '#dc2626',
           }}
         >
-          ⚠️ Elevated HR detected — your resting heart rate is significantly above your 7-day
+          ⚠ Elevated HR detected — your resting heart rate is significantly above your 7-day
           average. Consider rest or reduced intensity. Possible overtraining or illness.
         </div>
       )}

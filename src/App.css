@@ -14,6 +14,7 @@
   justify-content: center;
   min-height: 200px;
   color: var(--text);
+  font-size: 0.875rem;
 }
 
 /* === Week Header === */
@@ -37,13 +38,15 @@
 }
 
 .week-header__title {
-  font-size: 20px;
+  font-size: 1.25rem;
+  font-weight: 600;
   margin: 0;
   letter-spacing: -0.3px;
+  color: var(--text-h);
 }
 
 .week-header__dates {
-  font-size: 13px;
+  font-size: 0.8rem;
   color: var(--text);
 }
 
@@ -60,29 +63,29 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text-h);
-  font-size: 20px;
+  border-radius: 10px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 1.25rem;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s;
 }
 
 .week-navigation__btn:hover:not(:disabled) {
   background: var(--accent-bg);
-  border-color: var(--accent-border);
 }
 
 .week-navigation__btn:disabled {
-  opacity: 0.35;
+  opacity: 0.3;
   cursor: not-allowed;
+  color: var(--text);
 }
 
 /* === Weekly Summary === */
 
 .weekly-summary {
-  font-size: 13px;
+  font-size: 0.8rem;
   color: var(--text);
   white-space: nowrap;
 }
@@ -92,6 +95,7 @@
   padding: 4px 10px;
   border-radius: 12px;
   font-weight: 500;
+  color: var(--accent);
 }
 
 /* === Week Grid === */
@@ -117,14 +121,13 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
   min-height: 120px;
 }
 
 .week-view__day--today {
   border-color: var(--accent-border);
-  box-shadow: 0 0 0 1px var(--accent-border);
 }
 
 .week-view__day-header {
@@ -134,7 +137,7 @@
   padding: 6px 8px;
   background: var(--code-bg);
   border-bottom: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 0.7rem;
 }
 
 .week-view__day--today .week-view__day-header {
@@ -158,12 +161,12 @@
   flex: 1;
 }
 
-/* === Session Cards (placeholder until WorkoutCard in 6.3) === */
+/* === Session Cards === */
 
 .week-view__session {
   padding: 4px 6px;
-  border-radius: 4px;
-  font-size: 11px;
+  border-radius: 6px;
+  font-size: 0.65rem;
   line-height: 1.3;
   border-left: 3px solid var(--accent);
 }
@@ -171,29 +174,29 @@
 .week-view__session--easy_run,
 .week-view__session--long_run,
 .week-view__session--recovery_run {
-  border-left-color: #22c55e;
-  background: rgba(34, 197, 94, 0.08);
+  border-left-color: #34c759;
+  background: rgba(52, 199, 89, 0.06);
 }
 
 .week-view__session--interval,
 .week-view__session--tempo,
 .week-view__session--threshold {
-  border-left-color: #f59e0b;
-  background: rgba(245, 158, 11, 0.08);
+  border-left-color: #ff9500;
+  background: rgba(255, 149, 0, 0.06);
 }
 
 .week-view__session--swim {
-  border-left-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.08);
+  border-left-color: #007aff;
+  background: rgba(0, 122, 255, 0.06);
 }
 
 .week-view__session--strength {
-  border-left-color: #8b5cf6;
-  background: rgba(139, 92, 246, 0.08);
+  border-left-color: #af52de;
+  background: rgba(175, 82, 222, 0.06);
 }
 
 .week-view__session--completed {
-  opacity: 0.5;
+  opacity: 0.4;
   text-decoration: line-through;
 }
 

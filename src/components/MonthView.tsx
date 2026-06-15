@@ -169,7 +169,7 @@ export function MonthView() {
           aria-label="Set limited training period"
           title="Set limited training period (travel/holiday)"
         >
-          🏖️ Limited Period
+          Limited Period
         </button>
       </div>
       <DndProvider

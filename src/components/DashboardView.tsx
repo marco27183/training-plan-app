@@ -139,22 +139,22 @@ export function DashboardView() {
           className="dashboard__injury-banner"
           role="alert"
           style={{
-            padding: '10px 16px',
-            backgroundColor: '#fef2f2',
-            border: '1px solid #fecaca',
-            borderRadius: '8px',
-            color: '#dc2626',
-            fontWeight: 600,
+            padding: '12px 16px',
+            backgroundColor: 'rgba(255, 59, 48, 0.06)',
+            border: '1px solid rgba(255, 59, 48, 0.15)',
+            borderRadius: '12px',
+            color: '#ff3b30',
+            fontWeight: 500,
+            fontSize: '0.875rem',
             marginBottom: '12px',
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
           }}
         >
-          <span aria-hidden="true">🚑</span>
           Training Paused — Injury Mode Active
           {state.injuryMode?.expectedReturnDate && (
-            <span style={{ fontWeight: 400, fontSize: '0.85rem', marginLeft: 'auto' }}>
+            <span style={{ fontWeight: 400, fontSize: '0.8rem', marginLeft: 'auto', color: 'var(--text)' }}>
               Expected return: {state.injuryMode.expectedReturnDate}
             </span>
           )}
